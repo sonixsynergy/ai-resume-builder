@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% block title %}Payment Status{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 text-center">
+            {% if payment %}
+            {% if payment.payment_status == 'approved' %}
+            <div class="status-card status-approved">
+                <div class="status-icon text-success"><i class="bi bi-check-circle-fill"></i></div>
+                <h3 class="mt-3 fw-bold">Payment Approved! 🎉</h3>
+                <p class="text-muted">Your payment has been verified. Download your resume now!</p>
+                <a href="{% url 'download_pdf' resume.id %}" class="btn btn-gradient-primary btn-lg mt-3">
+                    <i class="bi bi-download me-2"></i> Download PDF Resume
+                </a>
+            </div>
+            {% elif payment.payment_status == 'rejected' %}
+            <div class="status-card status-rejected">
+                <div class="status-icon text-danger"><i class="bi bi-x-circle-fill"></i></div>
+                <h3 class="mt-3 fw-bold">Payment Rejected</h3>
+                <p class="text-muted">Your payment was not verified. Please contact support or resubmit.</p>
+                {% if payment.admin_notes %}
+                <div class="alert alert-warning mt-3">
+                    <strong>Admin Notes:</strong> {{ payment.admin_notes }}
+                </div>
+                {% endif %}
+                <a href="{% url 'payment_page' resume.id %}" class="btn btn-outline-primary mt-3">
+                    <i class="bi bi-arrow-repeat me-2"></i> Resubmit Payment
+                </a>
+            </div>
+            {% else %}
+            <div class="status-card status-pending">
+                <div class="status-icon text-warning"><i class="bi bi-clock-history"></i></div>
+                <h3 class="mt-3 fw-bold">Under Review</h3>
+                <p class="text-muted">We've received your payment screenshot. Our team will verify within 24 hours.</p>
+                <div class="pending-steps mt-4">
+                    <div class="pending-step completed">
+                        <div class="ps-icon"><i class="bi bi-check"></i></div>
+                        <span>Screenshot Uploaded</span>
+                    </div>
+                    <div class="pending-connector"></div>
+                    <div class="pending-step active">
+                        <div class="ps-icon"><i class="bi bi-hourglass-split"></i></div>
+                        <span>Admin Verification</span>
+                    </div>
+                    <div class="pending-connector"></div>
+                    <div class="pending-step">
+                        <div class="ps-icon"><i class="bi bi-download"></i></div>
+                        <span>Download Ready</span>
+                    </div>
+                </div>
+                <button class="btn btn-outline-primary mt-4" onclick="location.reload()">
+                    <i class="bi bi-arrow-clockwise me-2"></i> Refresh Status
+                </button>
+                <p class="text-muted small mt-2">Submitted: {{ payment.created_at|date:"M d, Y h:i A" }}</p>
+            </div>
+            {% endif %}
+            {% else %}
+            <div class="status-card">
+                <div class="status-icon text-muted"><i class="bi bi-credit-card"></i></div>
+                <h3 class="mt-3">No Payment Found</h3>
+                <p class="text-muted">You haven't submitted a payment yet.</p>
+                <a href="{% url 'payment_page' resume.id %}" class="btn btn-gradient-primary mt-3">
+                    <i class="bi bi-credit-card me-2"></i> Make Payment
+                </a>
+            </div>
+            {% endif %}
+
+            <div class="mt-4">
+                <a href="{% url 'resume_preview' resume.id %}" class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-eye me-1"></i> View Preview
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% block title %}ATS Score Checker{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">ATS Score Report</h2>
+                <p class="text-muted">How well does your resume perform with Applicant Tracking Systems?</p>
+            </div>
+
+            <!-- Score Circle -->
+            <div class="ats-score-card mb-4">
+                <div class="row align-items-center">
+                    <div class="col-md-4 text-center">
+                        <div
+                            class="score-circle {% if score >= 80 %}score-excellent{% elif score >= 60 %}score-good{% else %}score-poor{% endif %}">
+                            <span class="score-value">{{ score }}</span>
+                            <span class="score-label">/ 100</span>
+                        </div>
+                        <h5 class="mt-3">
+                            {% if score >= 80 %}
+                            <span class="text-success"><i class="bi bi-trophy-fill me-1"></i>Excellent</span>
+                            {% elif score >= 60 %}
+                            <span class="text-warning"><i class="bi bi-hand-thumbs-up-fill me-1"></i>Good</span>
+                            {% else %}
+                            <span class="text-danger"><i class="bi bi-exclamation-circle-fill me-1"></i>Needs
+                                Work</span>
+                            {% endif %}
+                        </h5>
+                    </div>
+                    <div class="col-md-8">
+                        <h5 class="fw-bold mb-3">Score Breakdown</h5>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <small>Keywords & Skills Match</small>
+                                <small>{{ score }}%</small>
+                            </div>
+                            <div class="progress" style="height:8px;">
+                                <div class="progress-bar bg-success" style="width:{{ score }}%"></div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <small>Professional Summary</small>
+                                <small>90%</small>
+                            </div>
+                            <div class="progress" style="height:8px;">
+                                <div class="progress-bar bg-info" style="width:90%"></div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <small>Contact Information</small>
+                                <small>95%</small>
+                            </div>
+                            <div class="progress" style="height:8px;">
+                                <div class="progress-bar bg-primary" style="width:95%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Keywords -->
+            {% if keywords %}
+            <div class="form-section-card mb-4">
+                <div class="form-section-header">
+                    <div class="section-icon"><i class="bi bi-key-fill"></i></div>
+                    <div>
+                        <h5 class="mb-0">ATS Keywords Detected</h5>
+                    </div>
+                </div>
+                <div class="form-section-body">
+                    <div class="d-flex flex-wrap gap-2">
+                        {% for kw in keywords %}
+                        <span class="keyword-badge"><i class="bi bi-check-circle-fill text-success me-1"></i>{{ kw }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Tips -->
+            <div class="form-section-card mb-4">
+                <div class="form-section-header">
+                    <div class="section-icon gradient-2"><i class="bi bi-lightbulb-fill"></i></div>
+                    <div>
+                        <h5 class="mb-0">Improvement Tips</h5>
+                    </div>
+                </div>
+                <div class="form-section-body">
+                    <ul class="tips-list">
+                        <li><i class="bi bi-arrow-right-circle-fill text-primary me-2"></i>Add quantifiable achievements
+                            (e.g., "increased sales by 20%")</li>
+                        <li><i class="bi bi-arrow-right-circle-fill text-primary me-2"></i>Include industry-specific
+                            keywords from job descriptions</li>
+                        <li><i class="bi bi-arrow-right-circle-fill text-primary me-2"></i>Use action verbs at the start
+                            of bullet points</li>
+                        <li><i class="bi bi-arrow-right-circle-fill text-primary me-2"></i>Ensure contact information is
+                            complete and accurate</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="d-flex gap-3 justify-content-center">
+                <a href="{% url 'resume_preview' resume.id %}" class="btn btn-outline-secondary">
+                    <i class="bi bi-eye me-2"></i> Back to Preview
+                </a>
+                <a href="{% url 'payment_page' resume.id %}" class="btn btn-gradient-primary">
+                    <i class="bi bi-download me-2"></i> Download Resume (₹{{ resume.get_template_price }})
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

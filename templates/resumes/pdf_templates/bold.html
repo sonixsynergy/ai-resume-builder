@@ -1,0 +1,290 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            font-size: 15px;
+            color: #2c2c2c;
+            background: #fff;
+        }
+
+        .resume {
+            width: 210mm; min-height: 297mm;
+            margin: 0 auto;
+        }
+
+        .top-strip {
+            background: #6c3483;
+            height: 10px;
+        }
+
+        .header {
+            background: #8e44ad;
+            padding: 30px 35px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .photo-box {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 4px solid #f39c12;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: #7d3c98;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            color: #f39c12;
+        }
+
+        .photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .header-text h1 {
+            font-size: 32px;
+            color: #fff;
+            font-weight: 900;
+        }
+
+        .header-text .title {
+            color: #f39c12;
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 4px;
+        }
+
+        .header-text .contact {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+            color: #ddd;
+            font-size: 16px;
+        }
+
+        .ystripes {
+            height: 6px;
+            background: repeating-linear-gradient(90deg, #f39c12 0, #f39c12 10px, #8e44ad 10px, #8e44ad 20px);
+        }
+
+        .body {
+            padding: 25px 35px;
+        }
+
+        .sec {
+            margin-bottom: 18px;
+        }
+
+        .sec-head {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .sec-icon {
+            background: #8e44ad;
+            color: #fff;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+
+        .sec-t {
+            font-size: 16px;
+            font-weight: 700;
+            color: #6c3483;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .two-col {
+            display: flex;
+            gap: 25px;
+        }
+
+        .sum p {
+            color: #444;
+            line-height: 1.7;
+        }
+
+        .exp-card {
+            border-left: 3px solid #f39c12;
+            padding: 10px 14px;
+            margin-bottom: 10px;
+            background: #fdf2f8;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .exp-t {
+            font-weight: 700;
+            color: #6c3483;
+            font-size: 16px;
+        }
+
+        .exp-c {
+            color: #888;
+            font-size: 14px;
+        }
+
+        ul.bul {
+            padding-left: 15px;
+            margin-top: 4px;
+        }
+
+        ul.bul li {
+            color: #444;
+            margin-bottom: 2px;
+        }
+
+        .s-pill {
+            display: inline-block;
+            background: #8e44ad;
+            color: #fff;
+            border-radius: 20px;
+            padding: 3px 10px;
+            font-size: 16px;
+            margin: 2px;
+        }
+
+        .s-soft {
+            background: #fdf2f8;
+            color: #8e44ad;
+            border: 1px solid #8e44ad;
+        }
+
+        .edu-item {
+            margin-bottom: 8px;
+        }
+
+        .watermark-overlay {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            font-size: 60px;
+            color: rgba(200, 200, 200, 0.2);
+            font-weight: 900;
+            pointer-events: none;
+            z-index: 999;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+
+<body>
+    {% if preview %}<div class="watermark-overlay">DEMO PREVIEW</div>{% endif %}
+    {% with d=data %}
+    <div class="resume">
+        <div class="top-strip"></div>
+        <div class="header">
+            <div class="photo-box">{% if d.photo_url|default:photo_url %}<img src="{{ d.photo_url|default:photo_url }}"
+                    alt="">{% else %}👤{% endif %}</div>
+            <div class="header-text">
+                <h1>{{ d.name|default:name }}</h1>
+                <div class="title">{{ d.experience.0.title|default:"Creative Professional" }}</div>
+                <div class="contact">{% if d.email|default:email %}<span>✉ {{ d.email|default:email }}</span>{% endif %}{% if d.phone|default:phone %}<span>📱 {{ d.phone|default:phone }}</span>{% endif %}{% if d.address|default:address %}<span>📍 {{ d.address|default:address }}</span>{% endif %}</div>
+            </div>
+        </div>
+        <div class="ystripes"></div>
+        <div class="body">
+            {% with summary=d.professional_summary|default:professional_summary %}{% if summary %}
+            <div class="sec">
+                <div class="sec-head">
+                    <div class="sec-icon">✦</div>
+                    <div class="sec-t">About</div>
+                </div>
+                <div class="sum">
+                    <p>{{ summary }}</p>
+                </div>
+            </div>
+            {% endif %}{% endwith %}
+            <div class="two-col">
+                <div style="flex:1.4">
+                    {% with exp=d.experience|default:experience %}{% if exp %}
+                    <div class="sec">
+                        <div class="sec-head">
+                            <div class="sec-icon">▶</div>
+                            <div class="sec-t">Experience</div>
+                        </div>
+                        {% for e in exp %}<div class="exp-card">
+                            <div class="exp-t">{{ e.title }}</div>
+                            <div class="exp-c">{{ e.company }} • {{ e.duration }}</div>{% if e.bullets %}<ul
+                                class="bul">{% for b in e.bullets %}<li>{{ b }}</li>{% endfor %}</ul>{% endif %}
+                        </div>{% endfor %}
+                    </div>{% endif %}{% endwith %}
+                    {% with projs=d.projects|default:projects %}{% if projs %}
+                    <div class="sec">
+                        <div class="sec-head">
+                            <div class="sec-icon">◎</div>
+                            <div class="sec-t">Projects</div>
+                        </div>
+                        {% for p in projs %}<div style="margin-bottom:10px;"><strong style="color:#6c3483;">{{ p.name }}</strong>
+                            <p style="font-size:10px;color:#555;margin-top:2px;">{{ p.description }}</p>{% if p.technologies %}<div style="margin-top:3px;">{% for t in p.technologies %}<span class="s-pill" style="background:#f39c12;">{{ t }}</span>{% endfor %}</div>{% endif %}
+                        </div>{% endfor %}
+                    </div>{% endif %}{% endwith %}
+                </div>
+                <div style="flex:1">
+                    {% with tech=d.technical_skills|default:technical_skills %}{% if tech %}<div class="sec">
+                        <div class="sec-head">
+                            <div class="sec-icon">⚡</div>
+                            <div class="sec-t">Skills</div>
+                        </div>{% for s in tech %}<span class="s-pill">{{ s }}</span>{% endfor %}
+                    </div>{% endif %}{% endwith %}
+                    {% with soft=d.soft_skills|default:soft_skills %}{% if soft %}<div class="sec">
+                        <div class="sec-head">
+                            <div class="sec-icon">★</div>
+                            <div class="sec-t">Strengths</div>
+                        </div>{% for s in soft %}<span class="s-pill s-soft">{{ s }}</span>{% endfor %}
+                    </div>{% endif %}{% endwith %}
+                    {% with edu=d.education|default:education %}{% if edu %}<div class="sec">
+                        <div class="sec-head">
+                            <div class="sec-icon">🎓</div>
+                            <div class="sec-t">Education</div>
+                        </div>{% for e in edu %}<div class="edu-item"><strong>{{ e.degree }}</strong><br><span
+                                style="color:#666;font-size:10px;">{{ e.institution }} {% if e.year %}• {{ e.year }}{% endif %}</span></div>{% endfor %}
+                    </div>{% endif %}{% endwith %}
+                    {% with certs=d.certifications|default:certifications %}{% if certs %}<div class="sec">
+                        <div class="sec-head">
+                            <div class="sec-icon">✓</div>
+                            <div class="sec-t">Certs</div>
+                        </div>{% for c in certs %}<div style="font-size:9px;color:#333;margin-bottom:3px;">• {{ c }}
+                        </div>{% endfor %}
+                    </div>{% endif %}{% endwith %}
+                    {% with langs=d.languages|default:languages %}{% if langs %}<div class="sec">
+                        <div class="sec-head">
+                            <div class="sec-icon">🌐</div>
+                            <div class="sec-t">Languages</div>
+                        </div>{% for l in langs %}<span class="s-pill">{{ l }}</span>{% endfor %}
+                    </div>{% endif %}{% endwith %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endwith %}
+</body>
+
+</html>

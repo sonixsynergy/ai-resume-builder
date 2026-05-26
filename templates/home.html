@@ -1,0 +1,309 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}AI Resume Builder - Create Professional Resumes in 2 Minutes{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-bg-animation">
+        <div class="hero-orb orb-1"></div>
+        <div class="hero-orb orb-2"></div>
+        <div class="hero-orb orb-3"></div>
+    </div>
+    <div class="container position-relative">
+        <div class="row align-items-center min-vh-100 py-5">
+            <div class="col-lg-6" data-aos="fade-right">
+                <div class="badge-pill mb-4">
+                    <i class="bi bi-stars me-2"></i> AI-Powered Resume Builder
+                </div>
+                <h1 class="hero-title">
+                    Create a <span class="gradient-text">Professional Resume</span><br>
+                    in <span class="highlight-text">2 Minutes</span> Using AI
+                </h1>
+                <p class="hero-subtitle mt-4">
+                    Answer a few questions. Our AI generates a stunning, ATS-optimized resume.
+                    Choose from 10 premium templates. Download as PDF.
+                </p>
+                <div class="d-flex flex-wrap gap-3 mt-5">
+                    <a href="{% url 'resume_form' %}" class="btn btn-gradient-primary btn-lg px-5 py-3">
+                        <i class="bi bi-magic me-2"></i> Create My Resume
+                    </a>
+                    <a href="#templates" class="btn btn-outline-light btn-lg px-4 py-3">
+                        <i class="bi bi-eye me-2"></i> View Templates
+                    </a>
+                </div>
+                <div class="d-flex gap-4 mt-5">
+                    <div class="stat-badge">
+                        <span class="stat-number">10K+</span>
+                        <span class="stat-label">Resumes Created</span>
+                    </div>
+                    <div class="stat-badge">
+                        <span class="stat-number">10</span>
+                        <span class="stat-label">Templates</span>
+                    </div>
+                    <div class="stat-badge">
+                        <span class="stat-number">98%</span>
+                        <span class="stat-label">ATS Pass Rate</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 mt-5 mt-lg-0 text-center" data-aos="fade-left">
+                <div class="hero-resume-preview">
+                    <div class="floating-card card-1">
+                        <i class="bi bi-check-circle-fill text-success me-2"></i> ATS Score: 87%
+                    </div>
+                    <div class="floating-card card-2">
+                        <i class="bi bi-stars text-warning me-2"></i> AI Generated
+                    </div>
+                    <div class="floating-card card-3">
+                        <i class="bi bi-download text-primary me-2"></i> PDF Ready
+                    </div>
+                    <div class="resume-mockup">
+                        <div class="resume-mockup-header">
+                            <div class="resume-avatar"></div>
+                            <div>
+                                <div class="resume-name-line"></div>
+                                <div class="resume-title-line"></div>
+                            </div>
+                        </div>
+                        <div class="resume-section-line wide"></div>
+                        <div class="resume-section-line medium"></div>
+                        <div class="resume-section-line"></div>
+                        <div class="d-flex gap-2 mt-3">
+                            <div class="resume-skill-badge"></div>
+                            <div class="resume-skill-badge medium"></div>
+                            <div class="resume-skill-badge short"></div>
+                        </div>
+                        <div class="resume-section-line wide mt-3"></div>
+                        <div class="resume-section-line"></div>
+                        <div class="resume-section-line medium"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="py-6 bg-dark-alt" id="how-it-works">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="section-badge">Simple Process</span>
+            <h2 class="section-title mt-2">How It Works</h2>
+        </div>
+        <div class="row g-4">
+            {% for step in steps %}{% endfor %}
+            <div class="col-md-3">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="step-icon"><i class="bi bi-pencil-square"></i></div>
+                    <h5>Fill Your Details</h5>
+                    <p class="text-muted small">Answer simple questions about your education, experience, and skills.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-icon ai-pulse"><i class="bi bi-robot"></i></div>
+                    <h5>AI Generates Resume</h5>
+                    <p class="text-muted small">Our Gemini AI crafts a professional, ATS-optimized resume from your
+                        data.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-icon"><i class="bi bi-layout-text-sidebar"></i></div>
+                    <h5>Choose Template</h5>
+                    <p class="text-muted small">Pick from 10 stunning modern templates — with or without photo.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <div class="step-icon"><i class="bi bi-download"></i></div>
+                    <h5>Pay & Download</h5>
+                    <p class="text-muted small">Pay via UPI. Admin approves. Download your beautiful PDF resume.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-6" id="features">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="section-badge">Why Choose Us</span>
+            <h2 class="section-title mt-2">Everything You Need</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon gradient-1"><i class="bi bi-robot"></i></div>
+                    <h5>Gemini AI Powered</h5>
+                    <p class="text-muted">Google's Gemini AI writes professional summaries, bullets, and skills tailored
+                        to your profile.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon gradient-2"><i class="bi bi-shield-check"></i></div>
+                    <h5>ATS Optimized</h5>
+                    <p class="text-muted">Our AI ensures your resume passes Applicant Tracking Systems with keyword
+                        optimization.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon gradient-3"><i class="bi bi-palette"></i></div>
+                    <h5>10 Premium Templates</h5>
+                    <p class="text-muted">5 templates without photo (₹50) and 5 premium photo templates (₹100).</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon gradient-4"><i class="bi bi-filetype-pdf"></i></div>
+                    <h5>PDF Download</h5>
+                    <p class="text-muted">Get a pixel-perfect PDF version of your resume ready to send to recruiters.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon gradient-5"><i class="bi bi-graph-up"></i></div>
+                    <h5>ATS Score Checker</h5>
+                    <p class="text-muted">See your ATS score and keyword suggestions to improve your resume's
+                        visibility.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon gradient-6"><i class="bi bi-envelope-paper"></i></div>
+                    <h5>AI Cover Letter</h5>
+                    <p class="text-muted">Generate a job-specific, tailored cover letter alongside your resume.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Templates Preview -->
+<section class="py-6 bg-dark-alt" id="templates">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="section-badge">Templates</span>
+            <h2 class="section-title mt-2">Professional Resume Templates</h2>
+            <p class="text-muted">Choose from our curated collection of modern resume designs</p>
+        </div>
+        <div class="row g-4">
+            {% for tpl in templates_preview %}
+            <div class="col-md-6 col-lg-3">
+                <div class="template-preview-card">
+                    <div class="template-preview-img template-{{ tpl.id }}">
+                        <div class="template-mock">
+                            <div class="template-mock-header {% if tpl.has_photo %}with-photo{% endif %}">
+                                {% if tpl.has_photo %}<div class="template-photo-circle"></div>{% endif %}
+                                <div>
+                                    <div class="template-name-line"></div>
+                                    <div class="template-role-line"></div>
+                                </div>
+                            </div>
+                            <div class="template-line long"></div>
+                            <div class="template-line medium"></div>
+                            <div class="template-line short"></div>
+                            <div class="template-line long mt-2"></div>
+                            <div class="template-line medium"></div>
+                        </div>
+                        <div class="template-overlay">
+                            <a href="{% url 'resume_form' %}" class="btn btn-light btn-sm">Use Template</a>
+                        </div>
+                    </div>
+                    <div class="template-card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-0">{{ tpl.name }}</h6>
+                                <small class="text-muted">{{ tpl.category }}</small>
+                            </div>
+                            <div class="text-end">
+                                <div class="price-tag">₹{{ tpl.price }}</div>
+                                {% if tpl.has_photo %}
+                                <span class="badge bg-purple text-white small">With Photo</span>
+                                {% else %}
+                                <span class="badge bg-secondary small">No Photo</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-4">
+            <a href="{% url 'resume_form' %}" class="btn btn-gradient-primary btn-lg">
+                <i class="bi bi-grid me-2"></i> View All 10 Templates
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Pricing Section -->
+<section class="py-6" id="pricing">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="section-badge">Pricing</span>
+            <h2 class="section-title mt-2">Simple, Transparent Pricing</h2>
+            <p class="text-muted">No subscriptions. Pay once, download your resume.</p>
+        </div>
+        <div class="row g-4 justify-content-center">
+            <div class="col-md-5">
+                <div class="pricing-card">
+                    <div class="pricing-icon"><i class="bi bi-file-earmark-text"></i></div>
+                    <h4>Without Photo</h4>
+                    <div class="pricing-price">₹50</div>
+                    <p class="text-muted">One-time payment</p>
+                    <ul class="pricing-features">
+                        <li><i class="bi bi-check-circle-fill text-success"></i> AI-generated content</li>
+                        <li><i class="bi bi-check-circle-fill text-success"></i> 5 professional templates</li>
+                        <li><i class="bi bi-check-circle-fill text-success"></i> ATS optimized</li>
+                        <li><i class="bi bi-check-circle-fill text-success"></i> PDF download</li>
+                        <li><i class="bi bi-check-circle-fill text-success"></i> ATS score checker</li>
+                    </ul>
+                    <a href="{% url 'resume_form' %}" class="btn btn-outline-primary w-100">Get Started</a>
+                </div>
+            </div>
+            <div class="col-md-5">
+                <div class="pricing-card featured">
+                    <div class="popular-badge">Most Popular</div>
+                    <div class="pricing-icon"><i class="bi bi-person-badge"></i></div>
+                    <h4>With Photo</h4>
+                    <div class="pricing-price">₹100</div>
+                    <p class="text-muted">One-time payment</p>
+                    <ul class="pricing-features">
+                        <li><i class="bi bi-check-circle-fill text-success"></i> Everything in Basic</li>
+                        <li><i class="bi bi-check-circle-fill text-success"></i> 5 premium photo templates</li>
+                        <li><i class="bi bi-check-circle-fill text-success"></i> Profile photo included</li>
+                        <li><i class="bi bi-check-circle-fill text-success"></i> Creative designs</li>
+                        <li><i class="bi bi-check-circle-fill text-success"></i> AI cover letter</li>
+                    </ul>
+                    <a href="{% url 'resume_form' %}" class="btn btn-gradient-primary w-100">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-6 cta-section">
+    <div class="container text-center">
+        <h2 class="text-white fw-bold mb-3">Ready to Land Your Dream Job?</h2>
+        <p class="text-white-50 mb-4">Join thousands of professionals who built their resume with AI</p>
+        <a href="{% url 'resume_form' %}" class="btn btn-light btn-lg px-5 py-3 text-dark fw-bold">
+            <i class="bi bi-magic me-2"></i> Create My Resume Now
+        </a>
+    </div>
+</section>
+
+{% endblock %}

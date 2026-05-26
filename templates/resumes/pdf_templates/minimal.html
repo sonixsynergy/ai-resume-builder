@@ -1,0 +1,260 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            font-size: 15px;
+            color: #2d2d2d;
+            background: #fff;
+        }
+
+        .resume {
+            width: 210mm; min-height: 297mm;
+            margin: 0 auto;
+            padding: 40px;
+        }
+
+        .header {
+            border-bottom: 2px solid #222;
+            padding-bottom: 18px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #111;
+        }
+
+        .header .contact {
+            display: flex;
+            gap: 16px;
+            margin-top: 6px;
+            flex-wrap: wrap;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .contact span::before {
+            content: "• ";
+            color: #aaa;
+        }
+
+        .contact span:first-child::before {
+            content: "";
+        }
+
+        .section {
+            margin-bottom: 18px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #333;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 4px;
+            margin-bottom: 10px;
+        }
+
+        .summary p {
+            line-height: 1.7;
+            color: #444;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .skill-tag {
+            background: #f4f4f4;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            padding: 3px 10px;
+            font-size: 14px;
+        }
+
+        .exp-item,
+        .proj-item,
+        .edu-item {
+            margin-bottom: 12px;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .item-title {
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .item-sub {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .item-date {
+            color: #888;
+            font-size: 14px;
+        }
+
+        ul.bullets {
+            margin-top: 5px;
+            padding-left: 18px;
+        }
+
+        ul.bullets li {
+            margin-bottom: 3px;
+            line-height: 1.5;
+            color: #444;
+        }
+
+        .watermark-overlay {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            font-size: 60px;
+            color: rgba(200, 200, 200, 0.3);
+            font-weight: 900;
+            pointer-events: none;
+            z-index: 999;
+            white-space: nowrap;
+        }
+
+        .two-col {
+            display: flex;
+            gap: 20px;
+        }
+
+        .two-col .left {
+            flex: 1;
+        }
+
+        .two-col .right {
+            flex: 1;
+        }
+    </style>
+</head>
+
+<body>
+    {% if preview %}<div class="watermark-overlay">DEMO PREVIEW</div>{% endif %}
+    <div class="resume">
+        {% with name=data.name|default:name email=data.email|default:email phone=data.phone|default:phone address=data.address|default:address %}
+        <div class="header">
+            <h1>{{ name }}</h1>
+            <div class="contact">
+                {% if email %}<span>{{ email }}</span>{% endif %}
+                {% if phone %}<span>{{ phone }}</span>{% endif %}
+                {% if address %}<span>{{ address }}</span>{% endif %}
+            </div>
+        </div>
+        {% endwith %}
+
+        {% with summary=data.professional_summary|default:professional_summary %}
+        {% if summary %}
+        <div class="section summary">
+            <div class="section-title">Professional Summary</div>
+            <p>{{ summary }}</p>
+        </div>
+        {% endif %}{% endwith %}
+
+        {% with tech=data.technical_skills|default:technical_skills soft=data.soft_skills|default:soft_skills %}
+        {% if tech or soft %}
+        <div class="section">
+            <div class="section-title">Skills</div>
+            <div class="skill-tags">
+                {% for s in tech %}{% if s %}<span class="skill-tag">{{ s }}</span>{% endif %}{% endfor %}
+                {% for s in soft %}{% if s %}<span class="skill-tag">{{ s }}</span>{% endif %}{% endfor %}
+            </div>
+        </div>
+        {% endif %}{% endwith %}
+
+        {% with exp=data.experience|default:experience %}
+        {% if exp %}
+        <div class="section">
+            <div class="section-title">Work Experience</div>
+            {% for e in exp %}
+            <div class="exp-item">
+                <div class="item-header">
+                    <div>
+                        <span class="item-title">{{ e.title }}</span>
+                        {% if e.company %} — <span class="item-sub">{{ e.company }}</span>{% endif %}
+                    </div>
+                    <span class="item-date">{{ e.duration }}</span>
+                </div>
+                {% if e.bullets %}
+                <ul class="bullets">{% for b in e.bullets %}<li>{{ b }}</li>{% endfor %}</ul>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}{% endwith %}
+
+        <div class="two-col">
+            <div class="left">
+                {% with projs=data.projects|default:projects %}
+                {% if projs %}
+                <div class="section">
+                    <div class="section-title">Projects</div>
+                    {% for p in projs %}
+                    <div class="proj-item">
+                        <span class="item-title">{{ p.name }}</span>
+                        <p class="item-sub" style="margin-top:2px;">{{ p.description }}</p>
+                        {% if p.technologies %}<div class="skill-tags" style="margin-top:4px;">{% for t in p.technologies %}<span class="skill-tag">{{ t }}</span>{% endfor %}</div>{% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}{% endwith %}
+            </div>
+            <div class="right">
+                {% with edu=data.education|default:education %}
+                {% if edu %}
+                <div class="section">
+                    <div class="section-title">Education</div>
+                    {% for e in edu %}
+                    <div class="edu-item">
+                        <span class="item-title">{{ e.degree }}</span><br>
+                        <span class="item-sub">{{ e.institution }}{% if e.year %} • {{ e.year }}{% endif %}</span>
+                        {% if e.gpa %}<br><span class="item-date">GPA: {{ e.gpa }}</span>{% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}{% endwith %}
+
+                {% with certs=data.certifications|default:certifications langs=data.languages|default:languages %}
+                {% if certs %}
+                <div class="section">
+                    <div class="section-title">Certifications</div>
+                    <ul class="bullets">{% for c in certs %}<li>{{ c }}</li>{% endfor %}</ul>
+                </div>
+                {% endif %}
+                {% if langs %}
+                <div class="section">
+                    <div class="section-title">Languages</div>
+                    <div class="skill-tags">{% for l in langs %}<span class="skill-tag">{{ l }}</span>{% endfor %}</div>
+                </div>
+                {% endif %}{% endwith %}
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

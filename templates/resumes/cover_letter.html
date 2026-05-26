@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}AI Cover Letter Generator{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold"><i class="bi bi-envelope-paper-fill text-primary me-2"></i>AI Cover Letter Generator
+                </h2>
+                <p class="text-muted">Generate a personalized cover letter tailored to a specific job description.</p>
+            </div>
+
+            <div class="form-section-card mb-4">
+                <div class="form-section-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        <label class="form-label fw-medium">Job Description (Optional)</label>
+                        <textarea name="job_description" class="form-control" rows="5"
+                            placeholder="Paste the job description here for a more targeted cover letter...">{{ job_desc }}</textarea>
+                        <button type="submit" class="btn btn-gradient-primary mt-3">
+                            <i class="bi bi-magic me-2"></i> Generate Cover Letter
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            {% if cover_text %}
+            <div class="form-section-card mb-4">
+                <div class="form-section-header">
+                    <div class="section-icon gradient-2"><i class="bi bi-envelope-paper-fill"></i></div>
+                    <div>
+                        <h5 class="mb-0">Your Cover Letter</h5>
+                    </div>
+                </div>
+                <div class="form-section-body">
+                    <div class="cover-letter-content p-4 rounded-3"
+                        style="background:rgba(255,255,255,0.03); white-space:pre-wrap; font-family: 'Georgia', serif; line-height:1.8;">
+                        {{ cover_text }}</div>
+                    <div class="d-flex gap-2 mt-3">
+                        <button class="btn btn-outline-primary" onclick="copyCoverLetter()">
+                            <i class="bi bi-clipboard me-1"></i> Copy Text
+                        </button>
+                        <a href="{% url 'resume_preview' resume.id %}" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left me-1"></i> Back to Resume
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function copyCoverLetter() {
+        const text = document.querySelector('.cover-letter-content').innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            alert('Cover letter copied to clipboard!');
+        });
+    }
+</script>
+{% endblock %}

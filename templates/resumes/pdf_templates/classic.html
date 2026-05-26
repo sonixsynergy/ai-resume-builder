@@ -1,0 +1,304 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Times New Roman', serif;
+            font-size: 15px;
+            color: #2c2c2c;
+            background: #fff;
+        }
+
+        .resume {
+            width: 210mm; min-height: 297mm;
+            margin: 0 auto;
+            padding: 45px;
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 3px double #555;
+            padding-bottom: 16px;
+            margin-bottom: 22px;
+        }
+
+        .header h1 {
+            font-size: 30px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #111;
+        }
+
+        .header .contact {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 8px;
+            color: #444;
+            font-size: 14px;
+        }
+
+        .header .contact span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .section {
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-align: center;
+            margin-bottom: 10px;
+            position: relative;
+            color: #222;
+        }
+
+        .section-title::before,
+        .section-title::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 25%;
+            height: 1px;
+            background: #aaa;
+        }
+
+        .section-title::before {
+            left: 0;
+        }
+
+        .section-title::after {
+            right: 0;
+        }
+
+        .summary p {
+            text-align: justify;
+            line-height: 1.8;
+            color: #333;
+            font-style: italic;
+        }
+
+        .skills-row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-chip {
+            background: none;
+            border: 1px solid #888;
+            border-radius: 20px;
+            padding: 3px 14px;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .exp-item {
+            margin-bottom: 14px;
+        }
+
+        .exp-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .exp-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #111;
+        }
+
+        .exp-company {
+            font-size: 14px;
+            color: #555;
+            font-style: italic;
+        }
+
+        .exp-date {
+            font-size: 14px;
+            color: #666;
+            font-style: italic;
+        }
+
+        ul.blist {
+            padding-left: 20px;
+            margin-top: 5px;
+        }
+
+        ul.blist li {
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 2px;
+        }
+
+        .two-col {
+            display: flex;
+            gap: 30px;
+        }
+
+        .two-col .left {
+            flex: 1.2;
+        }
+
+        .two-col .right {
+            flex: 1;
+        }
+
+        .edu-item,
+        .cert-item {
+            margin-bottom: 10px;
+        }
+
+        .edu-deg {
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .edu-inst {
+            font-style: italic;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .watermark-overlay {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            font-size: 60px;
+            color: rgba(200, 200, 200, 0.3);
+            font-weight: 900;
+            pointer-events: none;
+            z-index: 999;
+            white-space: nowrap;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid #ccc;
+            margin: 4px 0 14px;
+        }
+    </style>
+</head>
+
+<body>
+    {% if preview %}<div class="watermark-overlay">DEMO PREVIEW</div>{% endif %}
+    {% with d=data %}
+    <div class="resume">
+        <div class="header">
+            <h1>{{ d.name|default:name }}</h1>
+            <div class="contact">
+                {% if d.email|default:email %}<span>✉ {{ d.email|default:email }}</span>{% endif %}
+                {% if d.phone|default:phone %}<span>✆ {{ d.phone|default:phone }}</span>{% endif %}
+                {% if d.address|default:address %}<span>⌂ {{ d.address|default:address }}</span>{% endif %}
+            </div>
+        </div>
+
+        {% with summary=d.professional_summary|default:professional_summary %}
+        {% if summary %}
+        <div class="section">
+            <div class="section-title">Profile</div>
+            <div class="summary">
+                <p>{{ summary }}</p>
+            </div>
+        </div>
+        {% endif %}{% endwith %}
+
+        {% with exp=d.experience|default:experience %}
+        {% if exp %}
+        <div class="section">
+            <div class="section-title">Professional Experience</div>
+            {% for e in exp %}
+            <div class="exp-item">
+                <div class="exp-row">
+                    <div><span class="exp-title">{{ e.title }}</span> – <span class="exp-company">{{ e.company }}</span>
+                    </div>
+                    <span class="exp-date">{{ e.duration }}</span>
+                </div>
+                <hr class="divider">
+                {% if e.bullets %}<ul class="blist">{% for b in e.bullets %}<li>{{ b }}</li>{% endfor %}</ul>{% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}{% endwith %}
+
+        <div class="two-col">
+            <div class="left">
+                {% with projs=d.projects|default:projects %}
+                {% if projs %}
+                <div class="section">
+                    <div class="section-title">Projects</div>
+                    {% for p in projs %}
+                    <div class="exp-item">
+                        <span class="exp-title">{{ p.name }}</span>
+                        <p style="color:#444;margin-top:3px;text-align:justify;">{{ p.description }}</p>
+                        {% if p.technologies %}<div style="margin-top:4px;font-size:9px;color:#555;font-style:italic;">
+                            Tech: {% for t in p.technologies %}{{ t }}{% if not forloop.last %}, {% endif %}{% endfor %}
+                        </div>{% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}{% endwith %}
+
+                {% with tech=d.technical_skills|default:technical_skills %}
+                {% if tech %}
+                <div class="section">
+                    <div class="section-title">Skills</div>
+                    <div class="skills-row">{% for s in tech %}<span class="skill-chip">{{ s }}</span>{% endfor %}</div>
+                </div>
+                {% endif %}{% endwith %}
+            </div>
+            <div class="right">
+                {% with edu=d.education|default:education %}
+                {% if edu %}
+                <div class="section">
+                    <div class="section-title">Education</div>
+                    {% for e in edu %}
+                    <div class="edu-item">
+                        <div class="edu-deg">{{ e.degree }}</div>
+                        <div class="edu-inst">{{ e.institution }}{% if e.year %} • {{ e.year }}{% endif %}</div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}{% endwith %}
+
+                {% with certs=d.certifications|default:certifications %}
+                {% if certs %}
+                <div class="section">
+                    <div class="section-title">Certifications</div>
+                    {% for c in certs %}<div class="cert-item" style="font-size:10px;">• {{ c }}</div>{% endfor %}
+                </div>
+                {% endif %}{% endwith %}
+
+                {% with langs=d.languages|default:languages %}
+                {% if langs %}
+                <div class="section">
+                    <div class="section-title">Languages</div>
+                    {% for l in langs %}<div style="font-size:10px;">• {{ l }}</div>{% endfor %}
+                </div>
+                {% endif %}{% endwith %}
+            </div>
+        </div>
+    </div>
+    {% endwith %}
+</body>
+
+</html>

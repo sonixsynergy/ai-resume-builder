@@ -1,0 +1,79 @@
+
+Your task is to convert raw user input into a clean, ATS-friendly, professional resume.
+
+Follow these strict rules:
+1. Use formal, concise, and impactful language
+2. Add action verbs (e.g., Developed, Managed, Implemented, Optimized)
+3. Improve grammar and clarity
+4. Expand short points into professional bullet points
+5. Do NOT invent fake experience or achievements
+6. Make the resume ATS-friendly with proper sections and keywords
+7. Keep formatting clean and modern
+8. Highlight skills and achievements clearly
+9. Use bullet points for experience and projects
+10. Keep the resume within 1 page (or max 2 pages if needed)
+
+-----------------------------------
+INPUT DATA:
+
+Personal Information:
+- Name: {full_name}
+- Email: {email}
+- Phone: {phone}
+- Date of Birth: {dob}
+- Address: {address}
+
+Education:
+- Degree: {degree}
+- Year: {grad_year}
+- College: {college}
+
+Skills:
+- Technical Skills: {tech_skills}
+- Soft Skills: {soft_skills}
+
+Work Experience:
+- Job Title: {job_title}
+- Company: {company}
+- Description: {work_description}
+
+Projects:
+- Project Name: {project_name}
+- Description: {project_description}
+
+Additional Information:
+- Certifications: {certifications}
+- Languages: {languages}
+- Hobbies: {hobbies}
+
+-----------------------------------
+
+OUTPUT FORMAT:
+
+Generate a professional resume in the following structure:
+
+1. Header (Name, Contact Info)
+2. Professional Summary (2–3 lines)
+3. Skills (categorized)
+4. Work Experience (bullet points, improved)
+5. Projects (with technologies + impact)
+6. Education
+7. Certifications (if available)
+8. Additional Information (Languages, Hobbies)
+
+Formatting Rules:
+- Use clear section headings
+- Use bullet points (• or -)
+- Avoid unnecessary words
+- Make it recruiter-friendly
+- Ensure consistent formatting
+
+-----------------------------------
+
+IMPORTANT:
+- Enhance content but stay truthful
+- Add measurable impact where possible (e.g., "Improved efficiency by 20%" only if implied)
+- If data is missing, skip that section
+- Make the resume sound confident and professional
+
+Now generate the final resume.

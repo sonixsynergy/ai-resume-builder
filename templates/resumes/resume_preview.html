@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block title %}Resume Preview{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row g-4">
+        {% if not request.GET.pdf_export %}
+        <!-- Sidebar Actions -->
+        <div class="col-lg-3">
+            <div class="preview-sidebar sticky-top" style="top:80px;">
+                <h6 class="fw-bold mb-3"><i class="bi bi-gear me-2"></i>Actions</h6>
+                <div class="alert alert-info small">
+                    <i class="bi bi-info-circle me-1"></i>
+                    <strong>Preview Mode</strong> — This shows demo data to protect your resume before payment.
+                </div>
+                <div class="d-grid gap-2">
+                    <a href="{% url 'payment_page' resume.id %}" class="btn btn-gradient-primary">
+                        <i class="bi bi-lock-fill me-2"></i> Pay & Unlock (₹{{ price }})
+                    </a>
+
+                    <!-- FOR TESTING: Direct Download Button -->
+                    <a href="{% url 'download_pdf' resume.id %}" class="btn btn-warning fw-bold text-dark">
+                        <i class="bi bi-download me-2"></i> Test Download (Free)
+                    </a>
+                    <a href="{% url 'template_selection' resume.id %}" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left me-2"></i> Change Template
+                    </a>
+                    <a href="{% url 'ats_score' resume.id %}" class="btn btn-outline-info">
+                        <i class="bi bi-graph-up me-2"></i> Check ATS Score
+                    </a>
+                    <a href="{% url 'cover_letter' resume.id %}" class="btn btn-outline-success">
+                        <i class="bi bi-envelope-paper me-2"></i> Generate Cover Letter
+                    </a>
+                </div>
+                <div class="mt-4 p-3 rounded-3" style="background:rgba(255,255,255,0.05);">
+                    <h6 class="small fw-bold mb-2">Your Selection</h6>
+                    <div class="d-flex justify-content-between small">
+                        <span class="text-muted">Template:</span>
+                        <span>{{ template_id|title }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between small mt-1">
+                        <span class="text-muted">Price:</span>
+                        <span class="fw-bold text-primary">₹{{ price }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between small mt-1">
+                        <span class="text-muted">Photo:</span>
+                        <span>{% if needs_photo %}Required{% else %}Not needed{% endif %}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Resume Preview -->
+        <div class="{% if request.GET.pdf_export %}col-12{% else %}col-lg-9{% endif %}">
+            <div class="preview-wrapper" {% if request.GET.pdf_export %}style="padding: 0; box-shadow: none;" {% endif %}>
+                {% if not request.GET.pdf_export %}<div class="preview-watermark">DEMO PREVIEW</div>{% endif %}
+                <div class="resume-container template-{{ template_id }}">
+                    {% if request.GET.pdf_export %}
+                    {% include "resumes/pdf_templates/"|add:template_id|add:".html" with data=data preview=False %}
+                    {% else %}
+                    {% include "resumes/pdf_templates/"|add:template_id|add:".html" with data=fake_data preview=True %}
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

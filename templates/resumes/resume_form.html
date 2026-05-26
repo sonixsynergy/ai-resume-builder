@@ -1,0 +1,267 @@
+{% extends 'base.html' %}
+{% block title %}Build Your Resume{% endblock %}
+
+{% block content %}
+<div class="page-header py-5">
+    <div class="container">
+        <div class="d-flex align-items-center gap-3 mb-2">
+            <div class="step-badge active">1</div>
+            <div class="progress flex-grow-1" style="height:4px;">
+                <div class="progress-bar bg-gradient" style="width:33%"></div>
+            </div>
+            <div class="step-badge">2</div>
+            <div class="progress flex-grow-1" style="height:4px;">
+                <div class="progress-bar" style="width:0%"></div>
+            </div>
+            <div class="step-badge">3</div>
+        </div>
+        <div class="d-flex justify-content-between text-muted small mt-1">
+            <span>Fill Details</span><span>Select Template</span><span>Pay & Download</span>
+        </div>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-xl-9">
+            <div class="form-header text-center mb-5">
+                <h2 class="fw-bold text-gradient">Tell Us About Yourself</h2>
+                <p class="text-muted">Fill in your details below — our AI will craft your professional resume.</p>
+            </div>
+
+            <form method="post" enctype="multipart/form-data" id="resumeForm">
+                {% csrf_token %}
+
+                <!-- Personal Info -->
+                <div class="form-section-card mb-4">
+                    <div class="form-section-header">
+                        <div class="section-icon"><i class="bi bi-person-fill"></i></div>
+                        <div>
+                            <h5 class="mb-0">Personal Information</h5>
+                            <small class="text-muted">Basic contact details</small>
+                        </div>
+                    </div>
+                    <div class="form-section-body">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-medium">Full Name <span class="text-danger">*</span></label>
+                                {{ form.name }}
+                                {% if form.name.errors %}<div class="invalid-feedback d-block">{{ form.name.errors }}
+                                </div>{% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-medium">Email Address <span
+                                        class="text-danger">*</span></label>
+                                {{ form.email }}
+                                {% if form.email.errors %}<div class="invalid-feedback d-block">{{ form.email.errors }}
+                                </div>{% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-medium">Phone Number <span
+                                        class="text-danger">*</span></label>
+                                {{ form.phone }}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-medium">Date of Birth</label>
+                                {{ form.date_of_birth }}
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-medium">Address</label>
+                                {{ form.address }}
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-medium">
+                                    Profile Photo <span class="text-muted">(Required for photo templates)</span>
+                                </label>
+                                <div class="photo-upload-area" id="photoUploadArea">
+                                    <i class="bi bi-cloud-upload fs-2 text-primary"></i>
+                                    <p class="mb-1 mt-2">Drag & drop or click to upload</p>
+                                    <small class="text-muted">JPG, PNG, WebP • Max 5MB</small>
+                                    {{ form.photo }}
+                                </div>
+                                <div id="photoPreview" class="mt-2" style="display:none;">
+                                    <img id="previewImg" src="" alt="Preview" class="rounded-circle"
+                                        style="width:80px;height:80px;object-fit:cover;">
+                                    <button type="button" class="btn btn-sm btn-outline-danger ms-2"
+                                        onclick="clearPhoto()">Remove</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Education -->
+                <div class="form-section-card mb-4">
+                    <div class="form-section-header">
+                        <div class="section-icon gradient-2"><i class="bi bi-mortarboard-fill"></i></div>
+                        <div>
+                            <h5 class="mb-0">Education</h5>
+                            <small class="text-muted">Your academic background</small>
+                        </div>
+                    </div>
+                    <div class="form-section-body">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-medium">Degree / Qualification</label>
+                                {{ form.degree }}
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-medium">Graduation Year</label>
+                                {{ form.graduation_year }}
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-medium">College / University Name</label>
+                                {{ form.college }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skills -->
+                <div class="form-section-card mb-4">
+                    <div class="form-section-header">
+                        <div class="section-icon gradient-3"><i class="bi bi-stars"></i></div>
+                        <div>
+                            <h5 class="mb-0">Skills</h5>
+                            <small class="text-muted">Technical and soft skills</small>
+                        </div>
+                    </div>
+                    <div class="form-section-body">
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label fw-medium">Technical Skills <span
+                                        class="text-muted">(comma-separated)</span></label>
+                                {{ form.technical_skills }}
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-medium">Soft Skills <span
+                                        class="text-muted">(comma-separated)</span></label>
+                                {{ form.soft_skills }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience -->
+                <div class="form-section-card mb-4">
+                    <div class="form-section-header">
+                        <div class="section-icon gradient-4"><i class="bi bi-briefcase-fill"></i></div>
+                        <div>
+                            <h5 class="mb-0">Work Experience</h5>
+                            <small class="text-muted">Your professional experience</small>
+                        </div>
+                    </div>
+                    <div class="form-section-body">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-medium">Job Title</label>
+                                {{ form.job_title }}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-medium">Company Name</label>
+                                {{ form.company_name }}
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-medium">Work Description & Achievements</label>
+                                {{ form.work_description }}
+                                <small class="text-muted">Tip: Describe your responsibilities and achievements. AI will
+                                    enhance them.</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projects -->
+                <div class="form-section-card mb-4">
+                    <div class="form-section-header">
+                        <div class="section-icon gradient-5"><i class="bi bi-code-slash"></i></div>
+                        <div>
+                            <h5 class="mb-0">Projects</h5>
+                            <small class="text-muted">Your notable projects</small>
+                        </div>
+                    </div>
+                    <div class="form-section-body">
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label fw-medium">Project Name</label>
+                                {{ form.project_name }}
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-medium">Project Description</label>
+                                {{ form.project_description }}
+                                <small class="text-muted">Include technologies used and impact/outcomes.</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional -->
+                <div class="form-section-card mb-5">
+                    <div class="form-section-header">
+                        <div class="section-icon gradient-6"><i class="bi bi-plus-circle-fill"></i></div>
+                        <div>
+                            <h5 class="mb-0">Additional Information</h5>
+                            <small class="text-muted">Certifications, languages, and hobbies</small>
+                        </div>
+                    </div>
+                    <div class="form-section-body">
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label fw-medium">Certifications</label>
+                                {{ form.certifications }}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-medium">Languages Known</label>
+                                {{ form.languages }}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-medium">Hobbies & Interests</label>
+                                {{ form.hobbies }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <button type="submit" class="btn btn-gradient-primary btn-lg px-6 py-3" id="submitBtn">
+                        <i class="bi bi-robot me-2"></i>
+                        <span id="submitText">Generate My AI Resume</span>
+                        <span id="loadingText" style="display:none;">
+                            <span class="spinner-border spinner-border-sm me-2"></span>AI is Working...
+                        </span>
+                    </button>
+                    <p class="text-muted small mt-2">Takes about 5-10 seconds</p>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.getElementById('resumeForm').addEventListener('submit', function () {
+        document.getElementById('submitText').style.display = 'none';
+        document.getElementById('loadingText').style.display = 'inline';
+        document.getElementById('submitBtn').disabled = true;
+    });
+
+    // Photo preview
+    document.querySelector('input[name="photo"]').addEventListener('change', function (e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                document.getElementById('previewImg').src = e.target.result;
+                document.getElementById('photoPreview').style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+
+    function clearPhoto() {
+        document.querySelector('input[name="photo"]').value = '';
+        document.getElementById('photoPreview').style.display = 'none';
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% block title %}Select Template{% endblock %}
+
+{% block content %}
+<div class="page-header py-4">
+    <div class="container">
+        <div class="d-flex align-items-center gap-3 mb-2">
+            <div class="step-badge completed"><i class="bi bi-check"></i></div>
+            <div class="progress flex-grow-1" style="height:4px;">
+                <div class="progress-bar bg-gradient" style="width:100%"></div>
+            </div>
+            <div class="step-badge active">2</div>
+            <div class="progress flex-grow-1" style="height:4px;">
+                <div class="progress-bar" style="width:0%"></div>
+            </div>
+            <div class="step-badge">3</div>
+        </div>
+        <div class="d-flex justify-content-between text-muted small mt-1">
+            <span class="text-success fw-medium">Details Saved ✓</span><span class="fw-medium">Select
+                Template</span><span>Pay & Download</span>
+        </div>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">Choose Your <span class="text-gradient">Resume Template</span></h2>
+        <p class="text-muted">Hi <strong>{{ resume.name }}</strong>! Select a template to see your AI-generated resume
+            preview.</p>
+        <div class="d-flex gap-3 justify-content-center mt-3">
+            <button class="btn btn-outline-secondary btn-sm active-filter" data-filter="all"
+                onclick="filterTemplates('all', this)">All Templates</button>
+            <button class="btn btn-outline-secondary btn-sm" data-filter="no-photo"
+                onclick="filterTemplates('no-photo', this)">Without Photo (₹50)</button>
+            <button class="btn btn-outline-secondary btn-sm" data-filter="photo"
+                onclick="filterTemplates('photo', this)">With Photo (₹100)</button>
+        </div>
+    </div>
+
+    <div class="row g-4" id="templatesGrid">
+        {% for tpl in templates %}
+        <div class="col-md-6 col-lg-4 template-item {% if tpl.has_photo %}photo{% else %}no-photo{% endif %}">
+            <div class="template-select-card {% if tpl.has_photo %}photo-template{% endif %}">
+                {% if tpl.has_photo %}
+                <div class="photo-badge"><i class="bi bi-person-circle me-1"></i>Photo</div>
+                {% endif %}
+
+                <div class="template-preview-box template-{{ tpl.id }}">
+                    <div class="template-mock-full">
+                        {% if tpl.has_photo %}
+                        <div class="mock-sidebar">
+                            <div class="mock-photo"></div>
+                            <div class="mock-sidebar-line"></div>
+                            <div class="mock-sidebar-line short"></div>
+                            <div class="mock-sidebar-line"></div>
+                        </div>
+                        <div class="mock-main">
+                            <div class="mock-line title"></div>
+                            <div class="mock-line"></div>
+                            <div class="mock-line short"></div>
+                            <div class="mock-line"></div>
+                            <div class="mock-line medium"></div>
+                        </div>
+                        {% else %}
+                        <div class="mock-header-bar">
+                            <div class="mock-name-big"></div>
+                            <div class="mock-subtitle"></div>
+                        </div>
+                        <div class="mock-body">
+                            <div class="mock-line"></div>
+                            <div class="mock-line short"></div>
+                            <div class="mock-line"></div>
+                            <div class="mock-line medium mt-2"></div>
+                            <div class="mock-line short"></div>
+                        </div>
+                        {% endif %}
+                    </div>
+                    <div class="template-select-overlay">
+                        <i class="bi bi-eye fs-4"></i>
+                    </div>
+                </div>
+
+                <div class="template-info">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="fw-bold mb-1">{{ tpl.name }}</h6>
+                            <p class="text-muted small mb-0">{{ tpl.desc }}</p>
+                        </div>
+                        <div class="text-end ms-2">
+                            <div class="fw-bold text-primary fs-5">₹{{ tpl.price }}</div>
+                        </div>
+                    </div>
+                    <a href="{% url 'select_template' resume.id tpl.id %}" class="btn btn-gradient-primary w-100 mt-3">
+                        <i class="bi bi-check-circle me-2"></i>Select & Preview
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function filterTemplates(type, btn) {
+        document.querySelectorAll('[data-filter]').forEach(b => b.classList.remove('active-filter', 'btn-primary'));
+        btn.classList.add('active-filter');
+        document.querySelectorAll('.template-item').forEach(item => {
+            if (type === 'all' || item.classList.contains(type)) {
+                item.style.display = '';
+            } else {
+                item.style.display = 'none';
+            }
+        });
+    }
+</script>
+{% endblock %}

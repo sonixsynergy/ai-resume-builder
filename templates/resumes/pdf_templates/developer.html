@@ -1,0 +1,290 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            font-size: 15px;
+            color: #c9d1d9;
+            background: #0d1117;
+        }
+
+        .resume {
+            width: 210mm; min-height: 297mm;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px solid #30363d;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .header-left h1 {
+            font-size: 30px;
+            font-weight: 700;
+            color: #58a6ff;
+        }
+
+        .header-left .prompt {
+            color: #3fb950;
+            font-size: 16px;
+            margin-top: 4px;
+        }
+
+        .contact-line {
+            color: #8b949e;
+            font-size: 14px;
+            margin-top: 2px;
+        }
+
+        .header-right {
+            text-align: right;
+        }
+
+        .lang-badge {
+            display: inline-block;
+            background: #1f6feb;
+            color: white;
+            border-radius: 4px;
+            padding: 2px 10px;
+            font-size: 16px;
+            font-family: monospace;
+            margin: 2px;
+        }
+
+        .section {
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            color: #3fb950;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .section-title::before {
+            content: "// ";
+            color: #6e7681;
+        }
+
+        .summary p {
+            color: #b0bdc8;
+            line-height: 1.7;
+            font-family: 'Arial', sans-serif;
+            font-size: 15px;
+        }
+
+        .skill-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .skill-item {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 4px;
+            padding: 4px 10px;
+            font-size: 16px;
+            color: #79c0ff;
+        }
+
+        .exp-block {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-left: 3px solid #58a6ff;
+            border-radius: 0 6px 6px 0;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+        }
+
+        .exp-fn {
+            color: #d2a8ff;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .exp-fn::before {
+            content: "➜ ";
+            color: #3fb950;
+        }
+
+        .exp-co {
+            color: #8b949e;
+            font-size: 14px;
+            margin-top: 2px;
+        }
+
+        .exp-dur {
+            color: #3fb950;
+            font-size: 16px;
+        }
+
+        ul.code-blist {
+            padding-left: 20px;
+            margin-top: 6px;
+        }
+
+        ul.code-blist li {
+            color: #8b949e;
+            font-family: 'Arial', sans-serif;
+            font-size: 14px;
+            margin-bottom: 3px;
+            list-style-type: "→ ";
+        }
+
+        .proj-block {
+            background: #0d1117;
+            border: 1px solid #21262d;
+            border-radius: 6px;
+            padding: 10px 14px;
+            margin-bottom: 8px;
+        }
+
+        .proj-name {
+            color: #ffa657;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .edu-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+
+        .tag-pill {
+            display: inline-block;
+            background: #0d419d;
+            color: #79c0ff;
+            border-radius: 20px;
+            padding: 2px 10px;
+            font-size: 16px;
+            margin: 2px;
+        }
+
+        .watermark-overlay {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            font-size: 60px;
+            color: rgba(200, 200, 200, 0.1);
+            font-weight: 900;
+            pointer-events: none;
+            z-index: 999;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+
+<body>
+    {% if preview %}<div class="watermark-overlay">DEMO PREVIEW</div>{% endif %}
+    {% with d=data %}
+    <div class="resume">
+        <div class="header">
+            <div class="header-left">
+                <h1>{{ d.name|default:name }}</h1>
+                <div class="prompt">&gt; {{ d.experience.0.title|default:"Software Developer" }}</div>
+                <div class="contact-line">{{ d.email|default:email }} | {{ d.phone|default:phone }}</div>
+                <div class="contact-line">{{ d.address|default:address }}</div>
+            </div>
+            <div class="header-right">
+                {% for s in d.technical_skills|default:technical_skills|slice:":4" %}<span class="lang-badge">{{ s }}</span>{% endfor %}
+            </div>
+        </div>
+
+        {% with summary=d.professional_summary|default:professional_summary %}
+        {% if summary %}<div class="section">
+            <div class="section-title">profile</div>
+            <div class="summary">
+                <p>{{ summary }}</p>
+            </div>
+        </div>{% endif %}
+        {% endwith %}
+
+        {% with tech=d.technical_skills|default:technical_skills soft=d.soft_skills|default:soft_skills %}
+        {% if tech or soft %}
+        <div class="section">
+            <div class="section-title">tech_stack</div>
+            <div class="skill-grid">
+                {% for s in tech %}<span class="skill-item">{{ s }}</span>{% endfor %}
+                {% for s in soft %}<span class="tag-pill">{{ s }}</span>{% endfor %}
+            </div>
+        </div>
+        {% endif %}{% endwith %}
+
+        {% with exp=d.experience|default:experience %}
+        {% if exp %}
+        <div class="section">
+            <div class="section-title">experience</div>
+            {% for e in exp %}
+            <div class="exp-block">
+                <div class="exp-fn">{{ e.title }}</div>
+                <div class="exp-co">{{ e.company }} <span class="exp-dur">| {{ e.duration }}</span></div>
+                {% if e.bullets %}<ul class="code-blist">{% for b in e.bullets %}<li>{{ b }}</li>{% endfor %}</ul>{% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}{% endwith %}
+
+        {% with projs=d.projects|default:projects %}
+        {% if projs %}
+        <div class="section">
+            <div class="section-title">projects</div>
+            {% for p in projs %}
+            <div class="proj-block">
+                <div class="proj-name">{{ p.name }}</div>
+                <div style="color:#8b949e;font-family:Arial;font-size:10px;margin-top:3px;">{{ p.description }}</div>
+                {% if p.technologies %}<div style="margin-top:5px;">{% for t in p.technologies %}<span
+                        class="tag-pill">{{ t }}</span>{% endfor %}</div>{% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}{% endwith %}
+
+        {% with edu=d.education|default:education %}
+        {% if edu %}
+        <div class="section">
+            <div class="section-title">education</div>
+            {% for e in edu %}
+            <div class="edu-row">
+                <div><span style="color:#d2a8ff;font-weight:700;">{{ e.degree }}</span><br><span
+                        style="color:#8b949e;font-size:10px;">{{ e.institution }}</span></div>
+                <div style="color:#3fb950;font-size:9px;">{{ e.year }}</div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}{% endwith %}
+
+        {% with certs=d.certifications|default:certifications langs=d.languages|default:languages %}
+        {% if certs or langs %}
+        <div class="section">
+            <div class="section-title">extras</div>
+            {% if langs %}<div>{% for l in langs %}<span class="lang-badge">{{ l }}</span>{% endfor %}</div>{% endif %}
+            {% if certs %}<div style="margin-top:6px;">{% for c in certs %}<div style="color:#8b949e;font-size:10px;">•
+                    {{ c }}</div>{% endfor %}</div>{% endif %}
+        </div>
+        {% endif %}{% endwith %}
+    </div>
+    {% endwith %}
+</body>
+
+</html>

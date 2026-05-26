@@ -1,0 +1,326 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            font-size: 15px;
+            color: #eeeeee;
+            background: #fff;
+        }
+
+        .resume {
+            width: 210mm; min-height: 297mm;
+            margin: 0 auto;
+            display: flex;
+            min-height: 297mm;
+        }
+
+        .sidebar {
+            width: 210px;
+            background: #2c3e50;
+            padding: 30px 20px;
+        }
+
+        .photo-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 4px solid #e74c3c;
+            margin: 0 auto 15px;
+            overflow: hidden;
+            background: #3d5166;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            color: #fff;
+        }
+
+        .photo-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .sidebar-name {
+            text-align: center;
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .sidebar-role {
+            text-align: center;
+            font-size: 16px;
+            color: #e74c3c;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-top: 3px;
+        }
+
+        .sidebar-divider {
+            border: none;
+            border-top: 1px solid #3d5166;
+            margin: 15px 0;
+        }
+
+        .s-section {
+            margin-bottom: 16px;
+        }
+
+        .s-title {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #e74c3c;
+            margin-bottom: 8px;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 8px;
+            align-items: flex-start;
+            margin-bottom: 6px;
+            color: #bdc3c7;
+            font-size: 16px;
+        }
+
+        .skill-bar {
+            margin-bottom: 5px;
+        }
+
+        .skill-label {
+            font-size: 16px;
+            color: #bdc3c7;
+            margin-bottom: 2px;
+        }
+
+        .skill-track {
+            background: #1a2533;
+            height: 4px;
+            border-radius: 2px;
+        }
+
+        .skill-fill {
+            height: 100%;
+            border-radius: 2px;
+            background: #e74c3c;
+        }
+
+        .s-tag {
+            display: inline-block;
+            border: 1px solid #e74c3c;
+            color: #e74c3c;
+            border-radius: 3px;
+            padding: 2px 7px;
+            font-size: 11px;
+            margin: 2px;
+        }
+
+        .main {
+            flex: 1;
+            background: #fff;
+            color: #2c2c2c;
+            padding: 30px 28px;
+        }
+
+        .m-section {
+            margin-bottom: 18px;
+        }
+
+        .m-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #2c3e50;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border-left: 4px solid #e74c3c;
+            padding-left: 10px;
+            margin-bottom: 12px;
+        }
+
+        .summary p {
+            color: #444;
+            line-height: 1.7;
+        }
+
+        .exp-item {
+            margin-bottom: 12px;
+        }
+
+        .exp-head {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .exp-title {
+            font-weight: 700;
+            font-size: 16px;
+            color: #2c3e50;
+        }
+
+        .exp-company {
+            color: #e74c3c;
+            font-size: 14px;
+        }
+
+        .exp-date {
+            color: #888;
+            font-size: 16px;
+        }
+
+        ul.bul {
+            padding-left: 15px;
+            margin-top: 5px;
+        }
+
+        ul.bul li {
+            color: #444;
+            margin-bottom: 2px;
+            line-height: 1.5;
+        }
+
+        .edu-item {
+            margin-bottom: 8px;
+        }
+
+        .edu-deg {
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .edu-inst {
+            color: #555;
+            font-size: 14px;
+        }
+
+        .proj-item {
+            background: #f9f9f9;
+            border-radius: 6px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+        }
+
+        .proj-name {
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #fdecea;
+            color: #e74c3c;
+            border-radius: 3px;
+            padding: 2px 7px;
+            font-size: 16px;
+            margin: 2px;
+        }
+
+        .watermark-overlay {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            font-size: 60px;
+            color: rgba(200, 200, 200, 0.2);
+            font-weight: 900;
+            pointer-events: none;
+            z-index: 999;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+
+<body>
+    {% if preview %}<div class="watermark-overlay">DEMO PREVIEW</div>{% endif %}
+    {% with d=data %}
+    <div class="resume">
+        <div class="sidebar">
+            <div class="photo-circle">
+                {% if d.photo_url|default:photo_url %}
+                <img src="{{ d.photo_url|default:photo_url }}" alt="Photo">
+                {% else %}👤{% endif %}
+            </div>
+            <div class="sidebar-name">{{ d.name|default:name }}</div>
+            <div class="sidebar-role">{{ d.experience.0.title|default:"Professional" }}</div>
+            <hr class="sidebar-divider">
+            <div class="s-section">
+                <div class="s-title">Contact</div>
+                {% if d.email|default:email %}<div class="contact-item">✉ {{ d.email|default:email }}</div>{% endif %}
+                {% if d.phone|default:phone %}<div class="contact-item">📱 {{ d.phone|default:phone }}</div>{% endif %}
+                {% if d.address|default:address %}<div class="contact-item">📍 {{ d.address|default:address }}</div>{% endif %}
+            </div>
+            {% with tech=d.technical_skills|default:technical_skills %}{% if tech %}
+            <div class="s-section">
+                <div class="s-title">Skills</div>
+                {% for s in tech %}<div class="skill-bar">
+                    <div class="skill-label">{{ s }}</div>
+                    <div class="skill-track">
+                        <div class="skill-fill" style="width:{% cycle '90' '75' '85' '70' '88' '80' %}%"></div>
+                    </div>
+                </div>{% endfor %}
+            </div>
+            {% endif %}{% endwith %}
+            {% with langs=d.languages|default:languages %}{% if langs %}<div class="s-section">
+                <div class="s-title">Languages</div>{% for l in langs %}<span class="s-tag">{{ l }}</span>{% endfor %}
+            </div>{% endif %}{% endwith %}
+            {% with soft=d.soft_skills|default:soft_skills %}{% if soft %}<div class="s-section">
+                <div class="s-title">Soft Skills</div>{% for s in soft %}<span class="s-tag">{{ s }}</span>{% endfor %}
+            </div>{% endif %}{% endwith %}
+        </div>
+        <div class="main">
+            {% with summary=d.professional_summary|default:professional_summary %}{% if summary %}
+            <div class="m-section">
+                <div class="m-title">Profile</div>
+                <div class="summary">
+                    <p>{{ summary }}</p>
+                </div>
+            </div>
+            {% endif %}{% endwith %}
+            {% with exp=d.experience|default:experience %}{% if exp %}
+            <div class="m-section">
+                <div class="m-title">Experience</div>
+                {% for e in exp %}<div class="exp-item">
+                    <div class="exp-head">
+                        <div><span class="exp-title">{{ e.title }}</span> · <span class="exp-company">{{ e.company }}</span></div><span class="exp-date">{{ e.duration }}</span>
+                    </div>{% if e.bullets %}<ul class="bul">{% for b in e.bullets %}<li>{{ b }}</li>{% endfor %}</ul>{% endif %}
+                </div>{% endfor %}
+            </div>{% endif %}{% endwith %}
+            {% with projs=d.projects|default:projects %}{% if projs %}
+            <div class="m-section">
+                <div class="m-title">Projects</div>
+                {% for p in projs %}<div class="proj-item"><span class="proj-name">{{ p.name }}</span>
+                    <p style="color:#555;font-size:10px;margin-top:3px;">{{ p.description }}</p>{% if p.technologies %}
+                    <div style="margin-top:4px;">{% for t in p.technologies %}<span class="tag">{{ t }}</span>{% endfor %}</div>{% endif %}
+                </div>{% endfor %}
+            </div>{% endif %}{% endwith %}
+            {% with edu=d.education|default:education %}{% if edu %}
+            <div class="m-section">
+                <div class="m-title">Education</div>
+                {% for e in edu %}<div class="edu-item">
+                    <div class="edu-deg">{{ e.degree }}</div>
+                    <div class="edu-inst">{{ e.institution }} {% if e.year %}• {{ e.year }}{% endif %}</div>
+                </div>{% endfor %}
+            </div>{% endif %}{% endwith %}
+            {% with certs=d.certifications|default:certifications %}{% if certs %}
+            <div class="m-section">
+                <div class="m-title">Certifications</div>{% for c in certs %}<span class="tag">{{ c }}</span>{% endfor %}
+            </div>
+            {% endif %}{% endwith %}
+        </div>
+    </div>
+    {% endwith %}
+</body>
+
+</html>

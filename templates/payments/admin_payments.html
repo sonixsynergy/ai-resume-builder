@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+{% block title %}Admin - Payment Dashboard{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold mb-1"><i class="bi bi-shield-check me-2 text-primary"></i>Payment Dashboard</h3>
+            <p class="text-muted mb-0">{{ payments|length }} total payment(s) submitted</p>
+        </div>
+        <div class="d-flex gap-2">
+            <span class="badge bg-warning text-dark fs-6">{{ payments|length }} Total</span>
+            <a href="/admin/" class="btn btn-outline-primary btn-sm">Django Admin</a>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        {% for p in payments %}
+        {% if p.payment_status == 'pending' %}<div class="d-none pending-count"></div>{% endif %}
+        {% endfor %}
+        <div class="col-md-4">
+            <div class="stat-box">
+                <i class="bi bi-hourglass-split text-warning fs-2"></i>
+                <div class="stat-box-label">Pending</div>
+                <div class="stat-box-val text-warning">
+                    {% with pending=payments|length %}{{ pending }}{% endwith %}
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-box">
+                <i class="bi bi-check-circle-fill text-success fs-2"></i>
+                <div class="stat-box-label">Approved</div>
+                <div class="stat-box-val text-success">—</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-box">
+                <i class="bi bi-cash-stack text-primary fs-2"></i>
+                <div class="stat-box-label">Total Revenue</div>
+                <div class="stat-box-val text-primary">₹—</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        {% for payment in payments %}
+        <div class="col-lg-6">
+            <div class="admin-payment-card status-border-{{ payment.payment_status }}">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <h5 class="fw-bold mb-1">{{ payment.resume.name }}</h5>
+                        <div class="text-muted small">
+                            <i class="bi bi-envelope me-1"></i>{{ payment.resume.email }}
+                            <span class="mx-2">•</span>
+                            <i class="bi bi-phone me-1"></i>{{ payment.resume.phone }}
+                        </div>
+                    </div>
+                    <div class="text-end">
+                        <div class="price-badge">₹{{ payment.amount }}</div>
+                        <span class="badge status-badge-{{ payment.payment_status }} mt-1">{{
+                            payment.payment_status|upper }}</span>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-3 mb-3">
+                    <div class="small text-muted">
+                        <i class="bi bi-layout-text-sidebar me-1"></i>{{ payment.resume.selected_template|title }}
+                    </div>
+                    <div class="small text-muted">
+                        <i class="bi bi-calendar me-1"></i>{{ payment.created_at|date:"M d, Y h:i A" }}
+                    </div>
+                </div>
+
+                <!-- Screenshot Thumbnail -->
+                {% if payment.payment_screenshot %}
+                <div class="screenshot-thumb mb-3">
+                    <a href="{{ payment.payment_screenshot.url }}" target="_blank" class="d-block">
+                        <img src="{{ payment.payment_screenshot.url }}" alt="Payment Screenshot"
+                            class="img-fluid rounded-3" style="max-height:150px; object-fit:cover; width:100%;">
+                        <div class="screenshot-view-overlay"><i class="bi bi-zoom-in"></i> View Full</div>
+                    </a>
+                </div>
+                {% endif %}
+
+                {% if payment.upi_transaction_id %}
+                <div class="small text-muted mb-3">
+                    <i class="bi bi-hash me-1"></i>Txn ID: <code>{{ payment.upi_transaction_id }}</code>
+                </div>
+                {% endif %}
+
+                <!-- Action Form -->
+                {% if payment.payment_status == 'pending' %}
+                <form method="post" action="{% url 'approve_payment' payment.id %}">
+                    {% csrf_token %}
+                    <div class="mb-2">
+                        <input type="text" name="notes" class="form-control form-control-sm"
+                            placeholder="Admin notes (optional)...">
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" name="action" value="approve" class="btn btn-success flex-grow-1"
+                            onclick="return confirm('Approve payment for {{ payment.resume.name }}?')">
+                            <i class="bi bi-check-lg me-1"></i> Approve
+                        </button>
+                        <button type="submit" name="action" value="reject" class="btn btn-danger flex-grow-1"
+                            onclick="return confirm('Reject payment for {{ payment.resume.name }}?')">
+                            <i class="bi bi-x-lg me-1"></i> Reject
+                        </button>
+                    </div>
+                </form>
+                {% else %}
+                <div class="text-center py-2">
+                    <span class="text-muted small">
+                        {% if payment.payment_status == 'approved' %}
+                        ✅ Approved — User can download resume
+                        {% else %}
+                        ❌ Rejected — Payment declined
+                        {% endif %}
+                    </span>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center py-5">
+            <i class="bi bi-inbox fs-1 text-muted"></i>
+            <p class="text-muted mt-3">No payments submitted yet.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
